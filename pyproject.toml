@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symhybrid"
+version = "0.1.1"
+description = "SymHybrid-0.8B-Reasoner: Mamba-2 wings around a Qwen3 attention core (CUDA via PyTorch, Apple silicon via MLX)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE-CODE.md", "LICENSE-APACHE-2.0.txt", "NOTICE"]
+authors = [{ name = "RapidAi Developments Ltd" }]
+dependencies = ["transformers>=5.14,<5.15", "huggingface_hub>=0.30", "safetensors>=0.4", "numpy"]
+
+[project.optional-dependencies]
+cuda = ["torch>=2.7"]
+mlx = ["mlx>=0.32.5,<0.33", "mlx-lm>=0.32.2,<0.33"]
+test = ["pandas", "pyarrow"]
+
+[project.scripts]
+symhybrid = "symhybrid.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["symhybrid*"]

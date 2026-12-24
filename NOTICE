@@ -1,0 +1,31 @@
+SymHybrid-0.8B-Reasoner (clean)
+Copyright 2026 RapidAi Developments Ltd
+
+Model: https://huggingface.co/rapidaidevelopments/SymHybrid-0.8B-Reasoner
+Code:  https://github.com/rapidaidevelopments-dev/symhybrid
+
+LICENCES
+- Model weights (model.safetensors, model.fp8.safetensors, model.mlx8.safetensors), configuration files, the vocabulary map,
+  the reference files and the model card: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) - see LICENSE.
+- Source code: PolyForm Noncommercial License 1.0.0 - see LICENSE-CODE.md.
+- Parts derived from Qwen3 (below) are also subject to the Apache License, Version 2.0 - see LICENSE-APACHE-2.0.txt.
+Commercial use needs a separate licence from RapidAi Developments Ltd.
+
+DERIVED FROM QWEN3 (Apache License, Version 2.0)
+SymHybrid-0.8B-Reasoner contains parameters derived from Qwen3-0.6B (https://huggingface.co/Qwen/Qwen3-0.6B) by the Qwen team,
+Alibaba Cloud. Changes made by RapidAi Developments Ltd: the attention layers, token embedding and output head of Qwen3-0.6B were used as starting
+values for the corresponding SymHybrid parameters and were then changed by training (distillation); the vocabulary was trimmed to
+108,773 token ids (keep_old_ids.json maps model ids to Qwen3 tokenizer ids). The Mamba-2 layers and GND blocks are new.
+Qwen3-1.7B (https://huggingface.co/Qwen/Qwen3-1.7B) was the teacher: its output distributions were the training targets.
+The tokenizer is the Qwen3 tokenizer. SymHybrid is not affiliated with or endorsed by the Qwen team or Alibaba Cloud.
+
+TRAINING DATA (not redistributed with this model)
+- WikiText-103 (Salesforce/wikitext, wikitext-103-raw-v1, train and validation splits; Merity et al., 2016): text from
+  Wikipedia, licensed CC BY-SA 3.0 and GFDL.
+- codeparrot-clean-valid (codeparrot/codeparrot-clean-valid): Python files from public GitHub repositories, each under its own
+  licence (permissive and copyleft licences among them).
+- OpenWebMath (open-web-math/open-web-math; Paster et al., 2023): ODC-By 1.0; also subject to the Common Crawl terms of use.
+- OpenAssistant Conversations, oasst2 (OpenAssistant/oasst2): Apache License 2.0; 7,537 question-answer pairs.
+- GSM8K (openai/gsm8k; Cobbe et al., 2021), training split: MIT; worked solutions, and the teacher's reasoning traces on its questions.
+Whether the terms of training-data licences (for example the ShareAlike condition of CC BY-SA, or copyleft code licences) extend
+to model weights is legally unsettled. RapidAi Developments Ltd makes no statement on that question; users are responsible for their own use.
